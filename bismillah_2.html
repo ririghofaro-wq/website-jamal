@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bismillah 2 | Proyek & Inspirasi</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
+
+      /* ========== RESET & GLOBAL ========== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: linear-gradient(-45deg, #0a0e27, #1a0033, #2d0052, #0f3460);
+        background-size: 400% 400%;
+        color: white;
+        animation: gradientShift 20s ease infinite;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Multiple animated background layers */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 200%;
+        background: 
+          radial-gradient(circle at 20% 50%, rgba(255, 107, 157, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(35, 213, 171, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 40% 20%, rgba(255, 217, 61, 0.1) 0%, transparent 50%);
+        animation: floatBg 15s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)" /></svg>');
+        pointer-events: none;
+        z-index: 0;
+        animation: moveGrid 20s linear infinite;
+      }
+
+      /* ========== HEADER & NAVIGATION ========== */
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        background: rgba(10, 14, 39, 0.7);
+        backdrop-filter: blur(30px);
+        border-bottom: 2px solid rgba(255, 107, 157, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 80px;
+        z-index: 1000;
+        box-shadow: 0 10px 50px rgba(255, 107, 157, 0.2);
+        transition: all 0.4s ease;
+      }
+
+      header:hover {
+        background: rgba(10, 14, 39, 0.85);
+        box-shadow: 0 15px 60px rgba(255, 107, 157, 0.4);
+      }
+
+      header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 900;
+        letter-spacing: 4px;
+        color: #ffffff;
+        font-size: 2rem;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #ff6b9d, #ffd93d, #00d4ff, #ff6b9d);
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientFlow 4s ease infinite;
+        filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.5));
+      }
+
+      nav {
+        display: flex;
+        gap: 40px;
+      }
+
+      nav a {
+        color: #e0e0e0;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        padding: 8px 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      nav a::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ffd93d, #ff6b9d);
+        transition: all 0.5s ease;
+        transform: translateX(-50%);
+        box-shadow: 0 0 15px rgba(255, 217, 61, 0.6);
+      }
+
+      nav a::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        width: 0;
+        height: 0;
+        background: rgba(255, 217, 61, 0.1);
+        border-radius: 50%;
+        transition: all 0.4s ease;
+        transform: translateY(-50%);
+      }
+
+      nav a:hover {
+        color: #ffd93d;
+        text-shadow: 0 0 20px rgba(255, 217, 61, 0.8);
+        transform: scale(1.1);
+      }
+
+      nav a:hover::before {
+        width: 100%;
+        box-shadow: 0 0 25px rgba(255, 107, 157, 0.8);
+      }
+
+      nav a:hover::after {
+        width: 40px;
+        height: 40px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        box-shadow: inset 0 0 20px rgba(255, 217, 61, 0.3);
+      }
+
+      /* ========== SECTIONS ========== */
+      section {
+        padding: 120px 80px;
+        min-height: 100vh;
+        position: relative;
+        z-index: 1;
+      }
+
+      .content {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        padding: 70px;
+        border-radius: 30px;
+        border: 2px solid rgba(255, 107, 157, 0.2);
+        box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(255, 107, 157, 0.05);
+        animation: slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .content::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255, 107, 157, 0.1) 0%, transparent 70%);
+        animation: rotateBg 20s linear infinite;
+        pointer-events: none;
+      }
+
+      .content::after {
+        content: '';
+        position: absolute;
+        bottom: -50%;
+        left: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(35, 213, 171, 0.08) 0%, transparent 70%);
+        animation: rotateBgReverse 15s linear infinite;
+        pointer-events: none;
+      }
+
+      .content > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .content:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 25px 80px rgba(255, 107, 157, 0.3), inset 0 0 40px rgba(255, 107, 157, 0.1);
+        border-color: rgba(255, 107, 157, 0.4);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .content h2 {
+        background: linear-gradient(90deg, #ffd93d, #ff6b9d, #00d4ff, #23d5ab);
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 25px;
+        font-size: 3.2rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        animation: gradientFlow 5s ease infinite;
+        text-shadow: 0 0 30px rgba(255, 107, 157, 0.2);
+      }
+
+      .content p {
+        color: #e8e8e8;
+        margin-bottom: 30px;
+        line-height: 2.2;
+        font-size: 1.1rem;
+        font-weight: 300;
+        letter-spacing: 0.5px;
+      }
+
+      .content ul {
+        color: #e8e8e8;
+        margin-left: 30px;
+      }
+
+      .content ul li {
+        margin-bottom: 18px;
+        font-size: 1.15rem;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content ul li::before {
+        content: '✦';
+        position: absolute;
+        left: -5px;
+        color: #ffd93d;
+        font-size: 1.3rem;
+        transition: all 0.4s ease;
+      }
+
+      .content ul li:hover {
+        transform: translateX(15px) scale(1.05);
+        color: #ffd93d;
+        text-shadow: 0 0 10px rgba(255, 217, 61, 0.6);
+      }
+
+      .content ul li:hover::before {
+        transform: rotateZ(180deg) scale(1.2);
+        filter: drop-shadow(0 0 8px rgba(255, 217, 61, 0.8));
+      }
+
+      /* ========== GALLERY ========== */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 25px;
+        box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3), inset 0 0 20px rgba(255, 107, 157, 0.05);
+        transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 3px solid rgba(255, 107, 157, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gallery img::before {
+        content: '';
+        position: absolute;
+        top: -100%;
+        left: -100%;
+        width: 300%;
+        height: 300%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+        animation: megaShimmer 3s infinite;
+        pointer-events: none;
+      }
+
+      .gallery img::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 217, 61, 0.2) 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.12) rotateZ(3deg);
+        box-shadow: 0 30px 100px rgba(255, 107, 157, 0.5), inset 0 0 40px rgba(255, 107, 157, 0.15);
+        border-color: rgba(255, 217, 61, 0.6);
+      }
+
+      .gallery img:hover::after {
+        opacity: 1;
+      }
+
+      /* ========== QUOTE ========== */
+      .quote {
+        margin-top: 70px;
+        text-align: center;
+        font-style: italic;
+        color: #ffd93d;
+        background: linear-gradient(135deg, rgba(255, 107, 157, 0.15), rgba(35, 213, 171, 0.15), rgba(255, 217, 61, 0.1));
+        padding: 50px;
+        border-radius: 25px;
+        border-left: 8px solid #ffd93d;
+        box-shadow: 0 10px 40px rgba(255, 217, 61, 0.3), inset 0 0 30px rgba(255, 217, 61, 0.05);
+        font-size: 1.5rem;
+        line-height: 2;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .quote::before {
+        content: '"';
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        font-size: 4rem;
+        color: rgba(255, 217, 61, 0.2);
+        font-family: 'Orbitron', sans-serif;
+      }
+
+      .quote::after {
+        content: '"';
+        position: absolute;
+        bottom: 10px;
+        right: 20px;
+        font-size: 4rem;
+        color: rgba(255, 217, 61, 0.2);
+        font-family: 'Orbitron', sans-serif;
+      }
+
+      .quote:hover {
+        box-shadow: 0 15px 60px rgba(255, 217, 61, 0.4), inset 0 0 40px rgba(255, 217, 61, 0.1);
+        transform: scale(1.02);
+      }
+
+      /* ========== BUTTONS ========== */
+      .btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #ff6b9d, #ffd93d, #23d5ab);
+        background-size: 300% 300%;
+        color: #0a0e27;
+        padding: 15px 45px;
+        margin: 15px 10px;
+        border-radius: 60px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        box-shadow: 0 8px 30px rgba(255, 107, 157, 0.5);
+        font-size: 1.05rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        animation: buttonGlow 3s ease infinite;
+      }
+
+      .btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      .btn::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+        animation: buttonShine 3s infinite;
+        opacity: 0;
+      }
+
+      .btn:hover {
+        transform: translateY(-5px) scale(1.08);
+        box-shadow: 0 20px 60px rgba(255, 107, 157, 0.7), 0 0 30px rgba(255, 217, 61, 0.4);
+        border-color: rgba(255, 217, 61, 0.8);
+        background-position: 100% 50%;
+      }
+
+      .btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .btn:hover::after {
+        opacity: 1;
+      }
+
+      .btn:active {
+        transform: translateY(-2px) scale(1.05);
+      }
+
+      /* ========== FOOTER ========== */
+      footer {
+        text-align: center;
+        padding: 50px 40px;
+        background: linear-gradient(180deg, rgba(10, 14, 39, 0.3), rgba(10, 14, 39, 0.8));
+        color: #b0b0b0;
+        border-top: 2px solid rgba(255, 107, 157, 0.3);
+        position: relative;
+        z-index: 1;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 -10px 40px rgba(255, 107, 157, 0.2);
+      }
+
+      footer p {
+        margin-bottom: 25px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+      }
+
+      footer div {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      /* ========== ANIMATIONS ========== */
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      @keyframes floatBg {
+        0%, 100% {
+          transform: translate(0, 0);
+        }
+        33% {
+          transform: translate(50px, 50px);
+        }
+        66% {
+          transform: translate(-50px, -50px);
+        }
+      }
+
+      @keyframes rotateBg {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes rotateBgReverse {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      @keyframes moveGrid {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(100px);
+        }
+      }
+
+      @keyframes megaShimmer {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+
+      @keyframes buttonGlow {
+        0%, 100% {
+          box-shadow: 0 8px 30px rgba(255, 107, 157, 0.5);
+        }
+        50% {
+          box-shadow: 0 8px 40px rgba(255, 107, 157, 0.8), 0 0 20px rgba(255, 217, 61, 0.4);
+        }
+      }
+
+      @keyframes buttonShine {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 768px) {
+        header {
+          padding: 15px 30px;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        header h1 {
+          font-size: 1.5rem;
+          letter-spacing: 2px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+
+        nav a {
+          font-size: 0.95rem;
+        }
+
+        section {
+          padding: 80px 30px;
+        }
+
+        .content {
+          padding: 40px 30px;
+        }
+
+        .content h2 {
+          font-size: 2.2rem;
+        }
+
+        .content p {
+          font-size: 1rem;
+          line-height: 2;
+        }
+
+        .gallery {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .btn {
+          padding: 12px 30px;
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Jamal GO RICH</h1>
+      <nav>
+        <a href="bismillah.html">Kembali</a>
+        <a href="#projects">Proyek</a>
+        <a href="#inspirasi">Inspirasi</a>
+        <a href="#galeri">Galeri</a>
+      </nav>
+    </header>
+
+    <section id="projects">
+      <div class="content">
+        <h2>Proyek Kreatif Terbaru</h2>
+        <p>Berikut adalah beberapa karya dan ide yang sedang saya kembangkan untuk meningkatkan keterampilan dan memberikan nilai lebih pada setiap desain dan kode.</p>
+        <ul>
+          <li>🌐 Website Portfolio 3D dengan efek parallax</li>
+          <li>📱 Aplikasi mobile edukasi berbasis React Native</li>
+          <li>🎬 Video promosi dengan motion graphic minimalis</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="inspirasi">
+      <div class="content">
+        <h2>Inspirasi & Motivasi</h2>
+        <p>
+          Setiap hari adalah kesempatan untuk belajar hal baru. Dunia digital tidak pernah berhenti berubah, dan begitu juga semangat untuk berkembang.
+          Dengan tekad dan kreativitas, batas hanyalah ilusi.
+        </p>
+        <div class="quote">
+          "Jangan takut gagal. Takutlah jika kamu tidak pernah mencoba."
+          <br>— Jamal GO RICH
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="content">
+        <h2>Galeri Visual</h2>
+        <div class="gallery">
+          <img src="image1.jpg" alt="Proyek 1">
+          <img src="image2.jpg" alt="Proyek 2">
+          <img src="image3.jpg" alt="Proyek 3">
+          <img src="image4.jpg" alt="Proyek 4">
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Jamal GO RICH</p>
+      <div>
+        <a href="bismillah.html" class="btn">Exit</a>
+        <a href="bilsmillah_3.html" class="btn">Next Page</a>
+      </div>
+    </footer>
+  </body>
+</html>

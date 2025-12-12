@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bismillah 3 | Jamal GO RICH</title>
+
+  <!-- Font Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* === RESET DASAR === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background: radial-gradient(circle at 20% 20%, #0a0a1f, #02040f 70%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* === BACKGROUND BINTANG === */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 2px);
+      background-size: 3px 3px;
+      animation: moveStars 60s linear infinite;
+      z-index: -2;
+      opacity: 0.3;
+    }
+
+    @keyframes moveStars {
+      from {background-position: 0 0;}
+      to {background-position: 1000px 1000px;}
+    }
+
+    /* === GRADIENT AURA === */
+    .aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg, #00ffff33, #ff00ff22, #00ffff33);
+      animation: spinAura 20s linear infinite;
+      z-index: -1;
+      filter: blur(150px);
+      opacity: 0.25;
+    }
+
+    @keyframes spinAura {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* === HEADER FUTURISTIK === */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      backdrop-filter: blur(15px);
+      background: rgba(10, 10, 20, 0.4);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+      z-index: 999;
+      animation: fadeDown 1s ease;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, #00eaff, #00ffb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px #00ffff;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #00fff7;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #00fff7;
+      text-shadow: 0 0 10px #00fff7;
+    }
+
+    /* === SECTION KONTEN === */
+    section {
+      padding: 160px 80px 100px;
+      min-height: 100vh;
+    }
+
+    .content {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      border-radius: 25px;
+      box-shadow: 0 0 50px rgba(0, 255, 255, 0.1);
+      padding: 70px;
+      backdrop-filter: blur(20px);
+      animation: fadeIn 1s ease;
+      transition: 0.5s ease;
+    }
+
+    .content:hover {
+      box-shadow: 0 0 60px rgba(0, 255, 255, 0.25);
+    }
+
+    .content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #00ffb3, #00eaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px #00fff7;
+    }
+
+    /* === GRID CARD === */
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(0, 10, 20, 0.5);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.05);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: conic-gradient(from 0deg, transparent, rgba(0,255,255,0.4), transparent 30%);
+      transform: rotate(0deg);
+      animation: spinLight 6s linear infinite;
+    }
+
+    @keyframes spinLight {
+      to { transform: rotate(360deg); }
+    }
+
+    .card h3 {
+      color: #00fff7;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+      text-shadow: 0 0 10px #00fff7;
+    }
+
+    .card p {
+      color: #bcd;
+      line-height: 1.6;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+    }
+
+    /* === RENCANA === */
+    .plan {
+      margin-top: 60px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 40px;
+      border-radius: 20px;
+      color: #dcdcdc;
+      box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.1);
+    }
+
+    .plan ul {
+      margin-top: 15px;
+      margin-left: 30px;
+      list-style: square;
+      color: #aef;
+    }
+
+    .plan li {
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .plan li:hover {
+      color: #00fff7;
+      transform: translateX(8px);
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(0, 255, 255, 0.1);
+      color: #aaa;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #00eaff, #00ffb3);
+      color: #002b36;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: 0.4s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: #001219;
+      transform: scale(1.1);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+    }
+
+    /* === ANIMASI === */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === RESPONSIF === */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 40px;
+      }
+      section {
+        padding: 130px 40px;
+      }
+      .content {
+        padding: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="aura"></div>
+
+  <header>
+    <h1>Jamal GO RICH</h1>
+    <nav>
+      <a href="bismillah.html">Beranda</a>
+      <a href="bismillah_2.html">Proyek</a>
+      <a href="#pencapaian">Pencapaian</a>
+      <a href="#rencana">Rencana</a>
+    </nav>
+  </header>
+
+  <section id="pencapaian">
+    <div class="content">
+      <h2>Pencapaian Terbaik</h2>
+      <div class="achievements">
+        <div class="card">
+          <h3>Menguasai Powercord</h3>
+          <p>Menciptakan alunan indah yang penuh api.</p>
+        </div>
+        <div class="card">
+          <h3>Teknik tongkrongan</h3>
+          <p>Teknik andalan para horoes tongkrongan.</p>
+        </div>
+        <div class="card">
+          <h3>Beli kapal api</h3>
+          <p>Dengan segelas hitam pagi hari yang indah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rencana">
+    <div class="content plan">
+      <h2>Rencana Ke Depan</h2>
+      <p>Langkah strategis Jamal GO RICH untuk masa depan digital:</p>
+      <ul>
+        <li>Membangun platform kursus desain interaktif</li>
+        <li>Meningkatkan kemampuan AI & machine learning</li>
+        <li>Berpartisipasi dalam komunitas open-source global</li>
+        <li>Menciptakan produk digital dengan nilai tinggi</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Jamal GO RICH </p>
+    <a href="bismillah_2.html" class="btn">Exit</a>
+  </footer>
+
+</body>
+</html>

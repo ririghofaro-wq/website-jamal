@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bismillah 2 | Proyek & Inspirasi</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+      /* ========== RESET & GLOBAL ========== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+      }
+
+      /* ========== HEADER & NAVIGATION ========== */
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 80px;
+        z-index: 1000;
+      }
+
+      header h1 {
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #00d4ff;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-weight: 500;
+        transition: 0.3s ease;
+      }
+
+      nav a:hover {
+        color: #00d4ff;
+      }
+
+      /* ========== SECTIONS ========== */
+      section {
+        padding: 100px 80px;
+        min-height: 100vh;
+      }
+
+      .content {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+        animation: fadeIn 1s ease;
+      }
+
+      .content h2 {
+        color: #00d4ff;
+        margin-bottom: 15px;
+        font-size: 2.2rem;
+      }
+
+      .content p {
+        color: #dcdcdc;
+        margin-bottom: 20px;
+        line-height: 1.8;
+      }
+
+      .content ul {
+        color: #dcdcdc;
+        margin-left: 20px;
+      }
+
+      /* ========== GALLERY ========== */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        transition: 0.3s ease;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+      }
+
+      /* ========== QUOTE ========== */
+      .quote {
+        margin-top: 50px;
+        text-align: center;
+        font-style: italic;
+        color: #b5eaff;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      /* ========== BUTTONS ========== */
+      .btn {
+        display: inline-block;
+        background: #00d4ff;
+        color: #0f2027;
+        padding: 10px 25px;
+        margin: 10px 5px;
+        border-radius: 30px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s ease;
+      }
+
+      .btn:hover {
+        background: white;
+        color: #0f2027;
+      }
+
+      /* ========== FOOTER ========== */
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.3);
+        color: #aaa;
+      }
+
+      /* ========== ANIMATIONS ========== */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+<body>
+
+  <header>
+    <h1>Jamal GO RICH</h1>
+    <nav>
+      <a href="bismillah.html">Kembali</a>
+      <a href="#projects">Proyek</a>
+      <a href="#inspirasi">Inspirasi</a>
+      <a href="#galeri">Galeri</a>
+    </nav>
+  </header>
+
+  <section id="projects">
+    <div class="content">
+      <h2>Proyek Kreatif Terbaru</h2>
+      <p>Berikut adalah beberapa karya dan ide yang sedang saya kembangkan untuk meningkatkan keterampilan dan memberikan nilai lebih pada setiap desain dan kode.</p>
+      <ul style="color:#dcdcdc; margin-left:20px;">
+        <li>🌐 Website Portfolio 3D dengan efek parallax</li>
+        <li>📱 Aplikasi mobile edukasi berbasis React Native</li>
+        <li>🎬 Video promosi dengan motion graphic minimalis</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="inspirasi">
+    <div class="content">
+      <h2>Inspirasi & Motivasi</h2>
+      <p>
+        Setiap hari adalah kesempatan untuk belajar hal baru. Dunia digital tidak pernah berhenti berubah, dan begitu juga semangat untuk berkembang.
+        Dengan tekad dan kreativitas, batas hanyalah ilusi.
+      </p>
+      <div class="quote">
+        “Jangan takut gagal. Takutlah jika kamu tidak pernah mencoba.”  
+        <br>— Jamal GO RICH
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <div class="content">
+      <h2>Galeri Visual</h2>
+      <div class="gallery">
+        <img src="image1.jpg" alt="Proyek 1">
+        <img src="image2.jpg" alt="Proyek 2">
+        <img src="image3.jpg" alt="Proyek 3">
+        <img src="image4.jpg" alt="Proyek 4">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Jamal GO RICH |</p>
+    <a href="bismillah.html" class="btn">Exit</a>
+    <a href="bilsmillah_3.html" class="btn">Next Page</a>
+  </footer>
+
+</body>
+</html>
